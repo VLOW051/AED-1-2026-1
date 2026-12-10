@@ -4,12 +4,12 @@
 #include "entidades.h"
 
 // no da fila encadeada que guarda o ponteiro da equipe
-typedef struct NoFila {
+typedef struct {
     Equipe *equipe;          
     struct NoFila *proximo;  
 } NoFila;
 
-// estrutura de controle da fila FIFO 
+// estrutura de controle da fila  
 typedef struct {
     NoFila *inicio;  
     NoFila *fim;     

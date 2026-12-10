@@ -40,7 +40,7 @@ typedef enum {
 
 // --- ESTRUTURAS ---
 
-// 1. INSTALAÇÃO
+// 1. INSTALACAO
 typedef struct {
     int uc;
     char nome_titular[100];
@@ -48,7 +48,7 @@ typedef struct {
     StatusInstalacao status;
 } Instalacao;
 
-// Declaração do tipo Chamado
+// Declaracao antecipada do tipo Chamado (pra Equipe poder apontar pra ele)
 typedef struct Chamado Chamado;
 
 // 2. EQUIPE
@@ -56,10 +56,10 @@ typedef struct {
     char nome[50];
     TipoEquipe tipo;
     StatusEquipe status;
-    Chamado *chamado_atual; // Usa o tipo Chamado
+    Chamado *chamado_atual;
 } Equipe;
 
-// 3. DEFINIÇÃO DO CHAMADO
+// 3. DEFINICAO DO CHAMADO
 struct Chamado {
     int id;
     int uc_instalacao;

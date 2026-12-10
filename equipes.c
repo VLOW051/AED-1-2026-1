@@ -16,7 +16,7 @@ FilaEquipes* criar_fila_equipes() {
     return fila;
 }
 
-// cria a equipe na memoria uma unica vez 
+// cria a equipe na memoria uma unica vez (alocacao unica)
 Equipe* criar_equipe(const char *nome, TipoEquipe tipo) {
     Equipe *nova = (Equipe*) malloc(sizeof(Equipe));
     if (nova == NULL) return NULL;
@@ -29,7 +29,7 @@ Equipe* criar_equipe(const char *nome, TipoEquipe tipo) {
     return nova;
 }
 
-// coloca a equipe no final da fila 
+// coloca a equipe no final da fila (complexidade O(1) porque tenho ponteiro pro fim)
 void enfileirar_equipe(FilaEquipes *fila, Equipe *eq) {
     if (fila == NULL || eq == NULL) return;
 
@@ -57,7 +57,7 @@ void enfileirar_equipe(FilaEquipes *fila, Equipe *eq) {
     fila->tamanho++;
 }
 
-// tira a equipe mais antiga da frente da fila 
+// tira a equipe mais antiga da frente da fila (complexidade O(1))
 Equipe* desenfileirar_equipe(FilaEquipes *fila) {
     if (fila == NULL || fila->inicio == NULL) return NULL;
 
@@ -65,10 +65,10 @@ Equipe* desenfileirar_equipe(FilaEquipes *fila) {
     NoFila *no_removido = fila->inicio;
     Equipe *eq = no_removido->equipe;
 
-    
+    // anda o inicio pro proximo da fila
     fila->inicio = no_removido->proximo;
 
-    
+    // se a fila ficou vazia agora, zera o ponteiro fim tambem
     if (fila->inicio == NULL) {
         fila->fim = NULL;
     }
